@@ -1,4 +1,196 @@
 {
-  "generatedAt": null,
-  "notices": []
+  "generatedAt": "2026-12-24T06:01:18+09:00",
+  "notices": [
+    {
+      "id": "myhome:21374",
+      "source": "마이홈포털",
+      "kind": "공공임대",
+      "typeLabel": "행복주택",
+      "title": "익산제3일반산단 행복주택 입주자격완화 추가모집(동호지정,선계약후검증)",
+      "supplier": "LH",
+      "announcedAt": "2026-10-02",
+      "applyStart": "2026-10-15",
+      "applyEnd": "2026-12-30",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300020850&ccrCnntSysDsCd=03&uppAisTpCd=06&aisTpCd=10&mi=1026",
+      "address": "전북특별자치도 익산시 낭산면 삼기북길 178",
+      "detail": {
+        "schedule": [
+          {
+            "label": "모집 공고",
+            "start": "2026-10-02",
+            "end": null
+          },
+          {
+            "label": "접수",
+            "start": "2026-10-15",
+            "end": "2026-12-30"
+          },
+          {
+            "label": "당첨자 발표",
+            "start": "2026-12-30",
+            "end": null
+          }
+        ],
+        "facts": [],
+        "complexes": [
+          {
+            "name": "익산제3일반산단",
+            "address": "전북특별자치도 익산시 낭산면 삼기북길 178",
+            "households": 49,
+            "heating": "개별난방",
+            "amounts": [
+              {
+                "label": "임대보증금",
+                "won": 15096000
+              },
+              {
+                "label": "월 임대료",
+                "won": 83020
+              }
+            ]
+          }
+        ],
+        "houseTypes": null,
+        "contact": {
+          "department": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
+          "phone": "1600-1004",
+          "url": null
+        }
+      }
+    },
+    {
+      "id": "myhome:1480",
+      "source": "마이홈포털",
+      "kind": "공공분양",
+      "typeLabel": "공공분양",
+      "title": "[정정공고]익산평화 공공분양주택 추가 입주자모집(5년 무이자할부)",
+      "supplier": "LH",
+      "announcedAt": "2025-03-05",
+      "applyStart": "2025-03-27",
+      "applyEnd": "2027-09-16",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=0000061178&ccrCnntSysDsCd=02&uppAisTpCd=05&aisTpCd=05&mi=1027",
+      "address": "전북특별자치도 익산시 평화동 90-20",
+      "detail": {
+        "schedule": [
+          {
+            "label": "모집 공고",
+            "start": "2025-03-05",
+            "end": null
+          },
+          {
+            "label": "접수",
+            "start": "2025-03-27",
+            "end": "2027-09-16"
+          },
+          {
+            "label": "당첨자 발표",
+            "start": "2027-09-16",
+            "end": null
+          }
+        ],
+        "facts": [],
+        "complexes": [
+          {
+            "name": "익산평화",
+            "address": "전북특별자치도 익산시 평화동 90-20",
+            "households": 331,
+            "heating": null,
+            "amounts": [
+              {
+                "label": "계약금",
+                "won": 5000000
+              },
+              {
+                "label": "중도금",
+                "won": 137002000
+              },
+              {
+                "label": "잔금",
+                "won": 143418000
+              }
+            ]
+          }
+        ],
+        "houseTypes": null,
+        "contact": {
+          "department": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
+          "phone": "1600-1004",
+          "url": null
+        }
+      }
+    },
+    {
+      "id": "myhome:1341",
+      "source": "마이홈포털",
+      "kind": "공공분양",
+      "typeLabel": "공공분양",
+      "title": "[정정공고]전북권 임대주택 분양전환 후 잔여세대 일반매각 공고(동호지정 계약)",
+      "supplier": "LH",
+      "announcedAt": "2024-12-11",
+      "applyStart": "2025-01-09",
+      "applyEnd": "2026-12-31",
+      "url": "https://apply.lh.or.kr/lhapply/apply/wt/wrtanc/selectWrtancInfo.do?panId=2015122300019177&ccrCnntSysDsCd=03&uppAisTpCd=05&aisTpCd=05&mi=1027",
+      "address": "전북특별자치도 익산시 선화로49길 12",
+      "detail": {
+        "schedule": [
+          {
+            "label": "모집 공고",
+            "start": "2024-12-11",
+            "end": null
+          },
+          {
+            "label": "접수",
+            "start": "2025-01-09",
+            "end": "2026-12-31"
+          },
+          {
+            "label": "당첨자 발표",
+            "start": "2026-12-31",
+            "end": null
+          }
+        ],
+        "facts": [],
+        "complexes": [
+          {
+            "name": "위너스빌",
+            "address": "전북특별자치도 익산시 선화로49길 12",
+            "households": null,
+            "heating": "개별난방",
+            "amounts": [
+              {
+                "label": "계약금",
+                "won": 7755000
+              },
+              {
+                "label": "잔금",
+                "won": 69795000
+              }
+            ]
+          },
+          {
+            "name": "남중노블빌",
+            "address": "전북특별자치도 익산시 동서로21길 23-1",
+            "households": null,
+            "heating": "개별난방",
+            "amounts": [
+              {
+                "label": "계약금",
+                "won": 5080000
+              },
+              {
+                "label": "잔금",
+                "won": 45720000
+              }
+            ]
+          }
+        ],
+        "houseTypes": null,
+        "contact": {
+          "department": "LH 콜센터 : 1600-1004 (평일 : 09:00 ~ 18:00)",
+          "phone": "1600-1004",
+          "url": null
+        }
+      }
+    }
+  ]
 }

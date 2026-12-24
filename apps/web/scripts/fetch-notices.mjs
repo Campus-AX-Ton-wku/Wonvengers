@@ -15,6 +15,12 @@ const WEB_ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = join(WEB_ROOT, "data", "notices.json");
 const log = (m) => console.log(`[fetch-notices] ${m}`);
 
+// 데모 빌드(lib/demo.ts)는 커밋된 데이터에 멈춰 있다 — Supabase · 공공데이터 서버가 없어도 빌드된다
+if (process.env.NEXT_PUBLIC_DEMO === "1") {
+  console.log("[fetch-notices] 데모 빌드 — 커밋된 data 를 그대로 쓴다");
+  process.exit(0);
+}
+
 function readKey(name) {
   if (process.env[name]?.trim()) return process.env[name].trim();
   for (const file of [".env.local", ".env"]) {

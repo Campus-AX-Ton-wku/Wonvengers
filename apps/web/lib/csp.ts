@@ -1,3 +1,5 @@
+import { isDemo } from "./demo";
+
 /**
  * Content-Security-Policy (docs/기획/2026-11-04-카카오-로그인-설계.md '보안').
  *
@@ -19,10 +21,12 @@ export const KAKAO_MAP_SCRIPT_ORIGINS = ["dapi.kakao.com", "t1.daumcdn.net", "t1
 export const KAKAO_MAP_IMG_ORIGINS = ["*.daumcdn.net", "*.kakao.com", "*.kakaocdn.net"];
 
 export function contentSecurityPolicy(
-  env: { NEXT_PUBLIC_COGNITO_DOMAIN?: string; NEXT_PUBLIC_API_URL?: string } = {
-    NEXT_PUBLIC_COGNITO_DOMAIN: process.env.NEXT_PUBLIC_COGNITO_DOMAIN,
-    NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
-  }
+  env: { NEXT_PUBLIC_COGNITO_DOMAIN?: string; NEXT_PUBLIC_API_URL?: string } = isDemo()
+    ? {}
+    : {
+        NEXT_PUBLIC_COGNITO_DOMAIN: process.env.NEXT_PUBLIC_COGNITO_DOMAIN,
+        NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
+      }
 ): string {
   const connect = ["'self'"];
   if (env.NEXT_PUBLIC_COGNITO_DOMAIN) connect.push(`https://${env.NEXT_PUBLIC_COGNITO_DOMAIN}`);

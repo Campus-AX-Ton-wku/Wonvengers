@@ -7,9 +7,11 @@ import { APPLE_SPLASH, SPLASH_SCRIPT } from "@/lib/splash";
 import { SplashGate } from "@/app/components/SplashGate";
 import { ThemeWatcher } from "@/app/components/ThemeWatcher";
 import { BadgeWatcher } from "@/app/components/BadgeWatcher";
+import { DemoBar } from "@/app/components/DemoBar";
 import { ToastHost } from "@/app/components/ToastHost";
 import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme";
 import { contentSecurityPolicy } from "@/lib/csp";
+import { isDemo } from "@/lib/demo";
 
 /*
  * ── 이 앱의 디자인 계약 (2026-09-02 전면 리디자인) ─────────────────────────
@@ -123,7 +125,11 @@ export default function RootLayout({
           <link key={href} rel="apple-touch-startup-image" href={href} media={media} />
         ))}
       </head>
-      <body className="min-h-dvh bg-canvas text-ink-900 antialiased">
+      <body
+        className="min-h-dvh bg-canvas text-ink-900 antialiased"
+        // 데모 안내 줄(DemoBar, 32px)만큼 AppShell 의 최소 높이를 줄인다 — 짧은 화면이 괜히 스크롤되지 않게
+        style={isDemo() ? ({ "--demo-bar": "2rem" } as React.CSSProperties) : undefined}
+      >
         {/* 앱 시작 화면 — html.splash 일 때만 보인다(globals.css). 아이폰 시작 이미지와 같은 한 장: 파랑 + 가운데에서 살짝 위로 올린 앱 아이콘 */}
         <div id="splash" role="status" aria-label="Perky를 여는 중">
           {/* eslint-disable-next-line @next/next/no-img-element -- 번들보다 먼저 그려져야 하는 정적 그림 */}
@@ -136,6 +142,7 @@ export default function RootLayout({
         <BadgeWatcher />
         {/* 아래 알림(11/23, 토스 영상 #3 · #4) — 관심 담기 · 빼기 */}
         <ToastHost />
+        <DemoBar />
         {children}
       </body>
     </html>

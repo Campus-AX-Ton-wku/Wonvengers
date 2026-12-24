@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
-import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, onTestFinished, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import FindPoliciesPage from "@/app/find/policies/page";
+import { VERIFICATION } from "@/lib/verification";
 import { EMPTY_ANSWERS, saveAnswers, saveListing, saveProfile } from "@/lib/storage";
 import { birthDateForAge, makeListing, makeProfile } from "@/lib/__tests__/fixtures";
 
@@ -90,10 +91,16 @@ describe("/find/policies", () => {
 
   /*
    * 팀 검수 배지(data/verification.json — Supabase 검수 결과). 검수를 마쳤고 화면 값이
-   * 검수한 값과 같을 때만 붙는다. 익산 전입 지원 2건은 앱에 넣으면서 값을 채워 DB 와 아직
-   * 다르다 — DB 를 맞추고 다시 검수하기 전까지 배지가 없어야 한다.
+   * 검수한 값과 같을 때만 붙는다. 2026-11-21 에 8건이 모두 검수돼 대조 전인 정책이 없다 —
+   * 전입장려금을 이 테스트에서만 미검수로 되돌려 표시를 지킨다.
    */
   it("원문 대조가 된 카드에는 배지가 없고, 대조 전인 카드에만 '원문 대조 전'이 붙는다", async () => {
+    const entry = VERIFICATION.policies["iksan-move-in-household-incentive"];
+    const { trustLevel } = entry;
+    entry.trustLevel = "미검수";
+    onTestFinished(() => {
+      entry.trustLevel = trustLevel;
+    });
     saveAnswers(익산_대학생);
     render(<FindPoliciesPage />);
 

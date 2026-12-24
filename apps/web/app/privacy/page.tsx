@@ -1,3 +1,4 @@
+import { isDemo } from "@/lib/demo";
 import { AppShell, TopBar } from "@/app/components";
 
 /**
@@ -88,6 +89,12 @@ export default function PrivacyPage() {
             2026-11-04 초안 · 2026-11-23 프로필 사진(선택) 추가 · 정식 공개 전 팀·학교 검토를 거쳐요
           </p>
         </header>
+        {isDemo() && (
+          <p className="rounded-control bg-brand-50 px-4 py-3 text-sm leading-relaxed text-brand-800">
+            지금 보는 사이트는 데모예요. 카카오 로그인과 서버 저장을 쓰지 않고, 고른 답은 이 브라우저에만 남아요. 아래는
+            서비스를 운영하던 때의 방침이에요.
+          </p>
+        )}
         {SECTIONS.map((section) => (
           <section key={section.title} className="flex flex-col gap-2">
             <h2 className="text-base font-bold text-ink-900">{section.title}</h2>

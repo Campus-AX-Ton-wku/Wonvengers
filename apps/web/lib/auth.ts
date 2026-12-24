@@ -1,4 +1,5 @@
 import type { OidcClient, OidcClientSettings, RefreshState, SigninResponse, UserProfile } from "oidc-client-ts";
+import { DEMO_SUB, isDemo } from "./demo";
 import { goTo } from "./redirect";
 import { CONSENT_VERSION } from "./user-data";
 
@@ -35,6 +36,8 @@ export interface AuthConfig {
 
 /** Next 는 process.env.NEXT_PUBLIC_* 를 빌드 때 글자 그대로 바꿔 넣는다 — 이 세 줄의 모양을 바꾸지 말 것. */
 export function authConfig(): AuthConfig | null {
+  // 데모는 환경변수가 남아 있어도 서버를 부르지 않는다
+  if (isDemo()) return null;
   const domain = process.env.NEXT_PUBLIC_COGNITO_DOMAIN;
   const clientId = process.env.NEXT_PUBLIC_COGNITO_CLIENT_ID;
   const apiUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -43,7 +46,7 @@ export function authConfig(): AuthConfig | null {
 }
 
 export function isLoginAvailable(): boolean {
-  return authConfig() !== null;
+  return isDemo() || authConfig() !== null;
 }
 
 export interface Session {
@@ -84,6 +87,8 @@ function readStored(): StoredAuth | null {
     const raw = window.localStorage.getItem(AUTH_KEY);
     if (!raw) return null;
     const value = JSON.parse(raw) as Partial<StoredAuth>;
+    // 데모 전에 카카오로 로그인했던 기기의 기록은 로그인으로 치지 않는다
+    if (isDemo() && value.sub !== DEMO_SUB) return null;
     return typeof value.refreshToken === "string" && typeof value.sub === "string"
       ? { refreshToken: value.refreshToken, sub: value.sub }
       : null;
@@ -180,6 +185,14 @@ export function consumeReturnTo(): string {
 }
 
 export async function signIn(returnTo: string): Promise<void> {
+  if (isDemo()) {
+    const { seedDemo } = await import("./demo-seed");
+    seedDemo();
+    writeStored({ refreshToken: "demo", sub: DEMO_SUB });
+    emit();
+    goTo(safeReturnTo(returnTo));
+    return;
+  }
   const config = authConfig();
   if (!config) return;
   try {
@@ -284,6 +297,10 @@ function forgetLogin(): void {
 export function signOut({ redirect = true }: { redirect?: boolean } = {}): void {
   const config = authConfig();
   forgetLogin();
+  if (redirect && isDemo()) {
+    goTo("/");
+    return;
+  }
   if (redirect && config) {
     const params = new URLSearchParams({ client_id: config.clientId, logout_uri: `${window.location.origin}/` });
     goTo(`https://${config.domain}/logout?${params.toString()}`);

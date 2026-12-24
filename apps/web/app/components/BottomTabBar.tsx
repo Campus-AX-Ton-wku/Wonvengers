@@ -45,9 +45,11 @@ const TABS: { key: TabKey; label: string; icon: TabIconName; href: string }[] = 
 export interface GuestAction {
   label: React.ReactNode;
   returnTo: string;
+  /** 데모 빌드의 문구 (lib/demo.ts) */
+  demoLabel?: string;
 }
 
-const DEFAULT_GUEST_ACTION: GuestAction = { label: "카카오로 로그인하고 홈으로", returnTo: "/home" };
+const DEFAULT_GUEST_ACTION: GuestAction = { label: "카카오로 로그인하고 홈으로", returnTo: "/home", demoLabel: "체험하고 홈으로" };
 
 export function BottomTabBar({ active, guestAction = DEFAULT_GUEST_ACTION }: { active: TabKey; guestAction?: GuestAction }) {
   const [signedIn, setSignedIn] = useState(false);
@@ -71,7 +73,9 @@ export function BottomTabBar({ active, guestAction = DEFAULT_GUEST_ACTION }: { a
         {spacer}
         <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
           <div className="pointer-events-auto mx-auto w-[calc(100%-2.5rem)] max-w-[380px] rounded-[12px] shadow-island">
-            <KakaoButton onClick={() => signIn(guestAction.returnTo)}>{guestAction.label}</KakaoButton>
+            <KakaoButton onClick={() => signIn(guestAction.returnTo)} demoLabel={guestAction.demoLabel}>
+              {guestAction.label}
+            </KakaoButton>
           </div>
         </div>
       </>

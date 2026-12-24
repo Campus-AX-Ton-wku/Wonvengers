@@ -206,6 +206,7 @@ export default function FindPoliciesPage() {
                   </span>
                 ),
                 returnTo: "/calculate",
+                demoLabel: "체험하고 내 최종 주거비 확인하기",
               }
             : undefined
         }

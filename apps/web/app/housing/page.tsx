@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import noticesData from "@/data/notices.json";
 import { AppShell, TopBar } from "@/app/components";
+import { isDemo } from "@/lib/demo";
 import { seoulTodayISO } from "@/lib/date";
 import { groupNotices, kindsPresent, snapshotDateLabel, type NoticeKind, type NoticeSnapshot } from "@/lib/notices";
 import { NoticeCard } from "./NoticeCard";
@@ -36,7 +37,7 @@ export default function HousingPage() {
         <p className="rounded-control bg-ink-50 px-4 py-3 text-[13px] leading-relaxed text-ink-600">
           자격과 소득 기준은 공고마다 달라요. 꼭 공고문에서 확인해 주세요.
           <br />
-          출처: 마이홈포털 · 청약홈 (매일 아침 갱신)
+          출처: 마이홈포털 · 청약홈{isDemo() ? "" : " (매일 아침 갱신)"}
         </p>
       </main>
     </AppShell>

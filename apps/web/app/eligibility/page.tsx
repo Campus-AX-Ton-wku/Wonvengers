@@ -6,7 +6,7 @@ import policiesData from "@/data/policies.json";
 import type { DiscoveryAnswers, DiscoveryStatus, EligibilityProfile, ListingInput, PolicyMeta, RequiredInputKey } from "@/lib/types";
 import { getRequiredQuestions, type QuestionDef } from "@/lib/questions";
 import { birthYearOptions } from "@/lib/birth";
-import { formatDotDate, seoulTodayISO } from "@/lib/date";
+import { currentDate, formatDotDate, seoulTodayISO } from "@/lib/date";
 import { formatKoreanMoney } from "@/lib/money";
 import { replaceKeepingEntry, stepHref, useStepParam } from "@/lib/navigation";
 import WheelDatePicker from "@/app/WheelDatePicker";
@@ -517,7 +517,7 @@ function QuestionField({
         <WheelDatePicker
           id={inputId}
           label={question.label}
-          years={birthYearOptions(new Date().getFullYear())}
+          years={birthYearOptions(currentDate().getFullYear())}
           value={typeof value === "string" ? value : ""}
           onChange={(v) => onChange(v)}
         />

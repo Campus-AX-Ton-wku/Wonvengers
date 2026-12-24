@@ -1,10 +1,17 @@
+import { DEMO_TODAY, isDemo } from "./demo";
+
+/** 지금. 데모 빌드에서는 데모의 오늘에 멈춰 있다(lib/demo.ts). */
+export function currentDate(): Date {
+  return isDemo() ? new Date(`${DEMO_TODAY}T12:00:00+09:00`) : new Date();
+}
+
 /** 오늘 날짜(YYYY-MM-DD). 판정 기준일이므로 화면마다 따로 만들지 않는다. */
 export function todayISO(): string {
-  return new Date().toISOString().slice(0, 10);
+  return currentDate().toISOString().slice(0, 10);
 }
 
 /** 서울 달력 기준 오늘(YYYY-MM-DD). 기기 시간대와 상관없이 같은 날을 준다. */
-export function seoulTodayISO(now: Date = new Date()): string {
+export function seoulTodayISO(now: Date = currentDate()): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Seoul",
     year: "numeric",
