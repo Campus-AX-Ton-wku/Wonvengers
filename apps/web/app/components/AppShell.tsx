@@ -18,7 +18,7 @@ export function AppShell({
   className?: string;
 }) {
   return (
-    <div className={`mx-auto flex min-h-dvh w-full flex-col px-4 min-[390px]:px-5 md:max-w-[420px] ${className}`}>
+    <div className={`mx-auto flex min-h-[calc(100dvh-var(--demo-bar,0px))] w-full flex-col px-4 min-[390px]:px-5 md:max-w-[420px] ${className}`}>
       {children}
     </div>
   );

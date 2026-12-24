@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { AppShell, Button, KakaoButton, PerkyCharacter } from "@/app/components";
 import type { PerkyState } from "@/app/components";
 import { hasStoredLogin, isLoginAvailable, signIn } from "@/lib/auth";
+import { isDemo } from "@/lib/demo";
 import { markOnboardingSeen } from "@/lib/storage";
 import { replaceKeepingEntry } from "@/lib/navigation";
 
@@ -285,12 +286,15 @@ export default function Onboarding({ initialStep = 0 }: { initialStep?: number }
 
         {/* 마지막 장에만 버튼. 1 · 2장에서는 자리만 잡아 둔다 — invisible 은 화면 · 탭 순서 · 스크린리더에서 모두 빠진다. */}
         <div className={isLast ? "slide-in" : "invisible"} aria-hidden={!isLast} style={{ animationDelay: "0.12s" }}>
-          <Button onClick={() => leave("/find")}>내 혜택 찾아보기</Button>
+          {/* 데모에서는 [체험하기]가 먼저다 — 모든 화면을 바로 볼 수 있는 길이라 파랑을 갖는다 */}
+          <Button variant={isDemo() && showKakao ? "secondary" : "primary"} onClick={() => leave("/find")}>
+            내 혜택 찾아보기
+          </Button>
 
           {/* 회원 → 바로 홈. 카카오 디자인 가이드대로 노랑 버튼 그대로, 문구는 가이드의 '로그인'. */}
           {showKakao && (
             <div className="mt-2">
-              <KakaoButton onClick={logIn}>카카오로 로그인</KakaoButton>
+              <KakaoButton onClick={logIn} demoLabel="예시 사용자로 체험하기">카카오로 로그인</KakaoButton>
             </div>
           )}
         </div>

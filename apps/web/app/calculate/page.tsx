@@ -31,7 +31,7 @@ import {
 } from "@/app/components";
 import { ICON_SM, Pencil } from "@/app/components/icons";
 import { questionScope } from "@/lib/scope";
-import { seoulTodayISO } from "@/lib/date";
+import { currentDate, seoulTodayISO } from "@/lib/date";
 
 const policies = policiesData as PolicyMeta[];
 
@@ -397,7 +397,7 @@ function CalculateSteps() {
             <FieldGroup label="계약 시작일">
               <WheelDatePicker
                 label="계약 시작일"
-                years={contractYearOptions(new Date().getFullYear())}
+                years={contractYearOptions(currentDate().getFullYear())}
                 value={form.contractStartDate}
                 onChange={(v) => update("contractStartDate", v)}
               />

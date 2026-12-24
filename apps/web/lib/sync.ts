@@ -8,6 +8,7 @@ import {
   signOut,
   storedSub,
 } from "./auth";
+import { isDemo } from "./demo";
 import { disablePushQuietly, unsubscribeThisDevice } from "./push";
 import { reloadPage } from "./redirect";
 import { deleteAccountRemote, loadRemote, saveRemote, type PutPayload } from "./remote";
@@ -99,6 +100,8 @@ export function useSyncState(): SyncState {
 }
 
 export function syncEnabled(): boolean {
+  // 데모는 이 브라우저에만 저장한다
+  if (isDemo()) return false;
   if (!isLoginAvailable()) return false;
   const sub = storedSub();
   return sub !== null && hasConsent(sub);
@@ -109,6 +112,8 @@ export function syncEnabled(): boolean {
  * 로그인 직후 서버 값을 받기 전에 사본에 무언가 적으면, 비어 있지 않은 사본이 서버와 달라 충돌 창이 뜬다.
  */
 export function syncReady(): boolean {
+  // 데모는 맞출 서버가 없다 — 체험을 시작했으면 바로 배지를 판정한다
+  if (isDemo()) return storedSub() !== null;
   return syncEnabled() && readMeta() !== null && state.status !== "conflict";
 }
 
@@ -496,7 +501,7 @@ export interface LogoutResult {
  */
 export async function logout(): Promise<LogoutResult> {
   const sub = storedSub();
-  const clear = hasAnyMeta() || (sub !== null && hasAnyConsentRecord(sub));
+  const clear = isDemo() || hasAnyMeta() || (sub !== null && hasAnyConsentRecord(sub));
   let discardedUnsynced = false;
   try {
     // 공용 기기에 다른 사람의 맞춤 알림이 오지 않게 — 토큰이 있을 때 먼저 끊는다(최대 3초)

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MONTH_OPTIONS, dayOptions, fromISODate, toISODate } from "@/lib/date";
+import { MONTH_OPTIONS, currentDate, dayOptions, fromISODate, toISODate } from "@/lib/date";
 import {
   ITEM_HEIGHT,
   TYPE_AHEAD_MS,
@@ -45,7 +45,7 @@ function prefersReducedMotion(): boolean {
 
 /** 아직 아무것도 안 고른 상태에서 휠을 어디에 놓고 시작할지. */
 function startingParts(years: number[]): Parts {
-  const now = new Date();
+  const now = currentDate();
   const year = years.includes(now.getFullYear()) ? now.getFullYear() : years[0];
   return { year, month: now.getMonth() + 1, day: now.getDate() };
 }

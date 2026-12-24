@@ -10,6 +10,7 @@ import { ChevronRight, ICON_MD } from "@/app/components/icons";
 import { flushNow, hasUnsyncedChanges, logout, retrySync, syncEnabled, useSyncState, withdraw } from "@/lib/sync";
 import { ThemeSetting } from "./ThemeSetting";
 import policiesJson from "@/data/policies.json";
+import { isDemo } from "@/lib/demo";
 import { seoulTodayISO } from "@/lib/date";
 import { hasStartedPreparing } from "@/lib/preparation";
 import {
@@ -119,7 +120,7 @@ export default function AccountPage() {
       const ok = isLoginAvailable();
       setAvailable(ok);
       setSignedIn(ok && hasStoredLogin());
-      setNeedsConsent(ok && hasStoredLogin() && !syncEnabled());
+      setNeedsConsent(!isDemo() && ok && hasStoredLogin() && !syncEnabled());
     };
     update();
     setReady(true);
@@ -189,9 +190,11 @@ export default function AccountPage() {
           </section>
         ) : !signedIn ? (
           <section className="flex flex-col gap-3">
-            <h1 className={heading}>로그인하지 않았어요</h1>
+            <h1 className={heading}>{isDemo() ? "아직 체험을 시작하지 않았어요" : "로그인하지 않았어요"}</h1>
             <p className={body}>
-              지금 고른 답은 이 기기에만 있어요. 카카오로 로그인하면 다른 기기에서도 이어 볼 수 있어요.
+              {isDemo()
+                ? "예시 사용자로 홈 · 주거비 달력 · 관심 · 내 정보를 볼 수 있어요. 기록은 이 브라우저에만 남아요."
+                : "지금 고른 답은 이 기기에만 있어요. 카카오로 로그인하면 다른 기기에서도 이어 볼 수 있어요."}
             </p>
             <KakaoButton onClick={() => signIn("/account")} />
           </section>
@@ -229,18 +232,21 @@ export default function AccountPage() {
               )}
               <div className="flex flex-col gap-2">
                 <Button variant="quiet" size="screen" disabled={loggingOut} onClick={() => void requestLogout()}>
-                  {loggingOut ? "로그아웃하는 중…" : "로그아웃"}
+                  {isDemo() ? "체험 끝내기" : loggingOut ? "로그아웃하는 중…" : "로그아웃"}
                 </Button>
-                <Button
-                  variant="text"
-                  size="md"
-                  onClick={() => {
-                    setFailed(false);
-                    setConfirming(true);
-                  }}
-                >
-                  회원 탈퇴
-                </Button>
+                {/* 데모에는 탈퇴할 계정이 없다 — [체험 끝내기]가 이 브라우저의 기록을 지운다 */}
+                {!isDemo() && (
+                  <Button
+                    variant="text"
+                    size="md"
+                    onClick={() => {
+                      setFailed(false);
+                      setConfirming(true);
+                    }}
+                  >
+                    회원 탈퇴
+                  </Button>
+                )}
               </div>
               {failed && (
                 <p role="alert" className="rounded-control bg-danger-50 px-4 py-3 text-sm text-danger-700">

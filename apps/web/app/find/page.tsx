@@ -9,7 +9,7 @@ import WheelDatePicker from "@/app/WheelDatePicker";
 import { resolveAnswers } from "@/lib/age";
 import { birthYearOptions } from "@/lib/birth";
 import { candidateCount, groupPolicies } from "@/lib/discovery";
-import { todayISO, fromISODate } from "@/lib/date";
+import { currentDate, todayISO, fromISODate } from "@/lib/date";
 import { stepHref, useStepParam } from "@/lib/navigation";
 import {
   EMPTY_ANSWERS,
@@ -277,7 +277,7 @@ function FindSteps() {
           <div className="flex flex-col gap-3">
             <WheelDatePicker
               label="생년월일"
-              years={birthYearOptions(new Date().getFullYear())}
+              years={birthYearOptions(currentDate().getFullYear())}
               value={answers.birthDate ?? ""}
               onChange={(birthDate) => update("birthDate", { birthDate })}
               /* 아직 안 고른 사람에게는 펼친 채로 연다. 고치러 되돌아온 사람에게는

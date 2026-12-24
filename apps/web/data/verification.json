@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-20T00:09:46+09:00",
+  "generatedAt": "2026-12-24T06:00:16+09:00",
   "source": "Supabase perky — public.app_policies() (공개 상태 정책만)",
   "policies": {
     "moland-youth-rent-support": {
@@ -375,11 +375,13 @@
       }
     },
     "iksan-move-in-household-incentive": {
-      "trustLevel": "미검수",
+      "trustLevel": "검수",
       "version": 5,
-      "confirmers": 0,
-      "lastConfirmedAt": null,
-      "methods": [],
+      "confirmers": 1,
+      "lastConfirmedAt": "2026-11-21",
+      "methods": [
+        "원문대조"
+      ],
       "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2128388&bnefType=all&svcId=468100000001",
       "values": {
         "summary": "다른 시·군·구에서 익산시로 전입한 지 6개월이 지나면 1명당 10만원을 익산 지역화폐(다이로움)로 지급 (주소전입 학생 지원과 중복 불가)",
@@ -401,11 +403,13 @@
       }
     },
     "iksan-move-in-student-support": {
-      "trustLevel": "미검수",
+      "trustLevel": "검수",
       "version": 5,
-      "confirmers": 0,
-      "lastConfirmedAt": null,
-      "methods": [],
+      "confirmers": 1,
+      "lastConfirmedAt": "2026-11-21",
+      "methods": [
+        "원문대조"
+      ],
       "sourceUrl": "https://plus.gov.kr/portal/benefitV2/benefitTotalSrvcList/benefitSrvcDtl?svcSeq=2167917&bnefType=all&svcId=468100000005",
       "values": {
         "summary": "익산시 소재 대학교·대학원 재학생이 다른 시·군·구에서 익산시로 주소를 옮기면 첫 학기 30만원, 이후 학기마다 10만원씩 최대 100만원 지급 (전입세대 전입장려금과 중복 불가)",

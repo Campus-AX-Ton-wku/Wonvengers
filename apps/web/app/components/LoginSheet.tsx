@@ -5,6 +5,7 @@ import { KakaoButton } from "./KakaoButton";
 import PerkyCharacter from "./PerkyCharacter";
 import { Sheet } from "./Sheet";
 import { signIn } from "@/lib/auth";
+import { isDemo } from "@/lib/demo";
 
 /**
  * 로그인이 필요한 동작 앞의 시트 (11/17 — 월세 계산 · 찜하기). [로그인 없이 보기]는 없다.
@@ -27,8 +28,8 @@ export function LoginSheet({
 }) {
   return (
     <Sheet
-      title={title}
-      description={description}
+      title={isDemo() ? "체험을 시작할까요?" : title}
+      description={isDemo() ? "로그인 없이 모든 화면을 볼 수 있어요. 기록은 이 브라우저에만 남아요." : description}
       visual={<PerkyCharacter state="wave" size={72} priority className="h-auto w-[72px] shrink-0" />}
       onClose={onClose}
     >

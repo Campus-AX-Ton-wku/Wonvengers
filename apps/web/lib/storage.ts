@@ -517,6 +517,11 @@ export function clearLocalContent(): void {
   }
 }
 
+/** 이 기기에 직접 고른 답이 하나라도 있는가 (lib/demo-seed.ts) */
+export function hasLocalAnswers(): boolean {
+  return loadAnsweredKeys().length > 0 || loadListing() !== null;
+}
+
 /** 서버 값으로 사본을 통째로 바꾼다. 알리지 않는다. */
 export function writeLocalContent(content: UserDataContent): void {
   if (typeof window === "undefined") return;

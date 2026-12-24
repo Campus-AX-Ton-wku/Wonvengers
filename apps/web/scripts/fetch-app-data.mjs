@@ -22,6 +22,12 @@ const DATA = join(dirname(fileURLToPath(import.meta.url)), "..", "data");
 const FILES = { policies: "policies.json", loanProducts: "loan-products.json", verification: "verification.json" };
 const check = process.argv.includes("--check");
 
+// 데모 빌드(lib/demo.ts)는 커밋된 데이터에 멈춰 있다 — Supabase · 공공데이터 서버가 없어도 빌드된다
+if (process.env.NEXT_PUBLIC_DEMO === "1" && !check) {
+  console.log("[fetch-app-data] 데모 빌드 — 커밋된 data 를 그대로 쓴다");
+  process.exit(0);
+}
+
 const url = process.env.SUPABASE_URL?.replace(/\/+$/, "");
 const key = process.env.SUPABASE_PUBLISHABLE_KEY;
 if (!url || !key) {
